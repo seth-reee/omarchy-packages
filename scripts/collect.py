@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch only verified binary assets from the five latest published releases."""
+"""Fetch only verified binary assets from the latest published releases."""
 import hashlib
 import json
 import os
@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOS = ("Archivist", "Tether", "Vigilant", "Portalview", "Scry")
+REPOS = ("Archivist", "Tether", "Vigilant", "Portalview", "Scry", "Scroll")
 BASE_URL = "https://seth-reee.github.io/omarchy-packages"
 
 def gh(*args):
@@ -49,7 +49,7 @@ def collect():
     for arch in ("x86_64", "aarch64"):
         (dist / arch).mkdir(parents=True, exist_ok=True)
     for repo, release in releases.items():
-        slug = repo.lower()
+        slug = "scroll-editor" if repo == "Scroll" else repo.lower()
         version = release["tag_name"][1:]
         with tempfile.TemporaryDirectory() as temporary:
             for arch in ("x86_64", "aarch64"):
@@ -58,7 +58,7 @@ def collect():
                 if len(assets) != 1:
                     raise RuntimeError(f"Expected exactly one {repo} {arch} package")
                 name = assets[0]["name"]
-                sums = f"SHA256SUMS-{arch}"
+                sums = f"SHA256SUMS-{'arch-' if repo == 'Scroll' else ''}{arch}"
                 gh("release", "download", release["tag_name"], "--repo", f"seth-reee/{repo}",
                    "--pattern", name, "--pattern", sums, "--dir", temporary)
                 hashes = {}

@@ -1,6 +1,6 @@
 # Seth Reee Arch packages
 
-Signed x86_64 and ARM64 (`aarch64`) packages for Archivist, Tether, Vigilant, Portalview, and Scry. Once configured, installed apps update through **Omarchy Update** / `omarchy update` alongside normal system packages.
+Signed x86_64 and ARM64 (`aarch64`) packages for Archivist, Tether, Vigilant, Portalview, Scry, and Scroll. Once configured, installed apps update through **Omarchy Update** / `omarchy update` alongside normal system packages.
 
 ## Installation
 
@@ -24,7 +24,7 @@ Signing key fingerprint:
 After the update, install any apps you do not already have:
 
 ```bash
-sudo pacman -S --needed archivist tether vigilant portalview scry
+sudo pacman -S --needed archivist tether vigilant portalview scry scroll-editor
 ```
 
 You can choose individual names. This configuration works unchanged on x86_64 and ARM64; pacman substitutes `$arch` automatically. On regular Arch Linux / Arch Linux ARM rather than Omarchy, use your usual full system upgrade command in place of `omarchy update`.
@@ -49,7 +49,7 @@ The key is available at <https://seth-reee.github.io/omarchy-packages/seth-reee.
 
 ## Automation
 
-A scheduled Actions workflow checks the latest published releases of all five apps every 15 minutes. GitHub can delay scheduled jobs. Each changed package is checked against its release checksums and GitHub asset digest, and its package name, version, and architecture are validated. Packages and repository databases are then signed and deployed together through GitHub Pages. If any verification fails, deployment stops and the previous site stays available.
+A scheduled Actions workflow checks the latest published releases of all six apps every 15 minutes. GitHub can delay scheduled jobs. Each changed package is checked against its release checksums and GitHub asset digest, and its package name, version, and architecture are validated. Packages and repository databases are then signed and deployed together through GitHub Pages. If any verification fails, deployment stops and the previous site stays available.
 
 Nothing rebuilds or republishes when the release manifest is unchanged. Run **Signed package repository** manually for an immediate check, or select **force** to rebuild. A monthly heartbeat commit keeps GitHub's scheduled workflow active during quiet months. The signing private key is stored only in the Actions secret `REPOSITORY_SIGNING_KEY`; the tracked `keys/` directory contains public material only.
 
